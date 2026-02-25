@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes 2026 · Luis Angel Tango</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        /* consistent header */
+        .header {
+            padding: 2rem;
+            border-bottom: 1px solid #222222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header a {
+            color: #888888;
+            text-decoration: none;
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+            transition: color 0.2s ease;
+        }
+
+        .header a:hover {
+            color: #ffffff;
+        }
+
+        .header-left {
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 2rem;
+        }
+
+        /* main container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* page title */
+        .page-title {
+            margin-bottom: 4rem;
+        }
+
+        .page-title .section-label {
+            font-size: 0.875rem;
+            color: #666666;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .page-title h1 {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+        }
+
+        .page-title .intro {
+            max-width: 600px;
+            color: #aaaaaa;
+            font-size: 1.25rem;
+            border-left: 2px solid #333333;
+            padding-left: 2rem;
+        }
+
+        /* class options grid */
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            background: #2a2a2a;
+            border: 1px solid #2a2a2a;
+            margin-bottom: 4rem;
+        }
+
+        .class-card {
+            background: #111111;
+            padding: 3rem 2rem;
+        }
+
+        .class-card h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+        }
+
+        .class-detail {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .class-detail .label {
+            color: #666666;
+            width: 100px;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .class-detail .value {
+            color: #ffffff;
+            font-weight: 400;
+        }
+
+        .price {
+            margin: 2rem 0 1.5rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid #2a2a2a;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .price .amount {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .price .period {
+            color: #666666;
+            font-size: 0.875rem;
+            margin-left: 0.5rem;
+        }
+
+        .register-btn {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid #3a3a3a;
+            color: #ffffff;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-size: 0.875rem;
+            letter-spacing: 0.1em;
+            transition: all 0.2s ease;
+            width: 100%;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .register-btn:hover {
+            background: #ffffff;
+            color: #0a0a0a;
+            border-color: #ffffff;
+        }
+
+        /* schedule table */
+        .schedule-section {
+            margin: 5rem 0;
+        }
+
+        .schedule-section h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .schedule-table th {
+            text-align: left;
+            padding: 1rem 0;
+            color: #666666;
+            font-weight: 400;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .schedule-table td {
+            padding: 1.25rem 0;
+            border-bottom: 1px solid #222222;
+            color: #dddddd;
+        }
+
+        .schedule-table td:first-child {
+            font-weight: 500;
+            color: #ffffff;
+        }
+
+        /* two links for classes - exactly as requested */
+        .class-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            background: #2a2a2a;
+            border: 1px solid #2a2a2a;
+            margin: 4rem 0;
+        }
+
+        .class-link-item {
+            background: #111111;
+            padding: 2rem;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .class-link-item:hover {
+            background: #1a1a1a;
+        }
+
+        .class-link-item .link-number {
+            color: #444444;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .class-link-item .link-title {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .class-link-item .link-sub {
+            color: #666666;
+            font-size: 0.875rem;
+        }
+
+        /* footer */
+        .footer {
+            margin-top: 5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #222222;
+            display: flex;
+            justify-content: space-between;
+            color: #444444;
+            font-size: 0.875rem;
+        }
+
+        .footer a {
+            color: #888888;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 700px) {
+            .class-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .class-links {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            
+            .header-right {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+            
+            .footer {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- header consistent with homepage -->
+    <div class="header">
+        <a href="index.html" class="header-left">LUIS ANGEL TANGO</a>
+        <div class="header-right">
+            <a href="#">CLASSES</a>
+            <a href="#">FESTIVAL</a>
+            <a href="#">CONTACT</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- page title -->
+        <div class="page-title">
+            <span class="section-label">—— 2026 SEASON</span>
+            <h1>CLASSES</h1>
+            <div class="intro">
+                Group classes, private instruction, and intensive workshops.
+                All levels welcome.
+            </div>
+        </div>
+
+        <!-- two class options presented clearly -->
+        <div class="class-grid">
+            <!-- option 1: group classes -->
+            <div class="class-card">
+                <h2>GROUP CLASSES</h2>
+                <div class="class-detail">
+                    <span class="label">LEVEL</span>
+                    <span class="value">all levels · beginner to advanced</span>
+                </div>
+                <div class="class-detail">
+                    <span class="label">DURATION</span>
+                    <span class="value">90 minutes</span>
+                </div>
+                <div class="class-detail">
+                    <span class="label">LOCATION</span>
+                    <span class="value">Estudio Centenario, Bs As</span>
+                </div>
+                <div class="price">
+                    <span class="amount">Saturday Feb. 28th</span>
+                    <span class="period">Washington, DC/span>
+                </div>
+                <a href="#" class="register-btn">REGISTER FOR GROUP</a>
+            </div>
+
+            <!-- option 2: private instruction -->
+            <div class="class-card">
+                <h2>Wednesdays - March</h2>
+                <div class="class-detail">
+                    <span class="label">Group</span>
+                    <span class="value">one-on-one instruction</span>
+                </div>
+                <div class="class-detail">
+                    <span class="label">COUPLE</span>
+                    <span class="value">work with your partner</span>
+                </div>
+                <div class="class-detail">
+                    <span class="label">LOCATION</span>
+                    <span class="value">studio or your location</span>
+                </div>
+                <div class="price">
+                    <span class="amount">Wednesdays</span>
+                    <span class="period">Embassy of Uruguay</span>
+                </div>
+                <a href="#" class="register-btn">SCHEDULE PRIVATE</a>
+            </div>
+        </div>
+
+        <!-- weekly schedule -->
+        <div class="schedule-section">
+            <h3>WEEKLY SCHEDULE · GROUP CLASSES</h3>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>DAY</th>
+                        <th>TIME</th>
+                        <th>LEVEL</th>
+                        <th>INSTRUCTOR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MONDAY</td>
+                        <td>19:00 – 20:30</td>
+                        <td>beginner</td>
+                        <td>Luis Angel</td>
+                    </tr>
+                    <tr>
+                        <td>TUESDAY</td>
+                        <td>19:00 – 20:30</td>
+                        <td>intermediate</td>
+                        <td>Luis Angel</td>
+                    </tr>
+                    <tr>
+                        <td>WEDNESDAY</td>
+                        <td>20:00 – 21:30</td>
+                        <td>advanced technique</td>
+                        <td>Luis Angel</td>
+                    </tr>
+                    <tr>
+                        <td>THURSDAY</td>
+                        <td>19:00 – 20:30</td>
+                        <td>practica guided</td>
+                        <td>assistant</td>
+                    </tr>
+                    <tr>
+                        <td>SATURDAY</td>
+                        <td>11:00 – 12:30</td>
+                        <td>all levels · milonga</td>
+                        <td>Luis Angel</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- THE TWO LINKS FOR CLASSES - exactly as you requested -->
+        <div class="class-links">
+            <a href="#" class="class-link-item">
+                <span class="link-number">01</span>
+                <div class="link-title">BEGINNER SERIES</div>
+                <div class="link-sub">6-week foundation course · starts monthly</div>
+            </a>
+            <a href="#" class="class-link-item">
+                <span class="link-number">02</span>
+                <div class="link-title">INTENSIVE WORKSHOP</div>
+                <div class="link-sub">weekend immersion · technique & navigation</div>
+            </a>
+        </div>
+
+        <!-- contact for private lessons -->
+        <div style="background: #111111; border: 1px solid #2a2a2a; padding: 3rem; margin: 4rem 0; text-align: center;">
+            <div style="color: #666666; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.875rem;">PRIVATE INSTRUCTION</div>
+            <div style="font-size: 2rem; font-weight: 300; margin-bottom: 2rem; color: #ffffff;">available daily · studio or location</div>
+            <a href="#" style="background: transparent; border: 1px solid #3a3a3a; color: #ffffff; padding: 1rem 3rem; text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; display: inline-block;">CONTACT TO BOOK</a>
+        </div>
+
+        <!-- footer -->
+        <div class="footer">
+            <div>© 2026 LUIS ANGEL TANGO</div>
+            <div>INFO@LUISANGELTANGO.COM</div>
+            <div>BUENOS AIRES · INTERNATIONAL</div>
+        </div>
+    </div>
+</body>
+</html>
